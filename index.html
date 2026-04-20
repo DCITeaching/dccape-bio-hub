@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC CAPE Biology Crash Course — MYP Biology</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #1B3A6B;
+    --navy-dk:   #0F2449;
+    --teal:      #0B6E6E;
+    --gold:      #C99A2E;
+    --gold-lt:   #F4E4BC;
+    --coral:     #C44536;
+    --sage:      #4A7C59;
+    --cream:     #FAF7F0;
+    --paper:     #F4EDDD;
+    --ink:       #0F1B2D;
+    --muted:     #5A6478;
+    --border:    #D8CFB8;
+    --success:   #2F7A3E;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* ═══════════════ HEADER ═══════════════ */
+  .hero {
+    background: var(--navy);
+    padding: 36px 24px 28px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 85% 30%, rgba(201, 154, 46, 0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 90%, rgba(11, 110, 110, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    display: inline-block; padding: 4px 10px;
+    border: 1px solid rgba(201,154,46,0.4); border-radius: 3px;
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(32px, 6vw, 52px); font-weight: 400;
+    color: #fff; line-height: 1; margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: #F4E4BC; }
+  .hero-sub {
+    font-size: 15px; color: #B8C6DC; margin-bottom: 20px;
+    max-width: 640px; font-weight: 400;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: #8FA3C0; letter-spacing: 1.5px; text-transform: uppercase;
+    padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-meta span strong { color: var(--gold-lt); }
+
+  /* ═══════════════ PROGRESS ═══════════════ */
+  .progress-wrap {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 1px 4px rgba(15,36,73,0.06);
+  }
+  .progress-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); flex-shrink: 0;
+  }
+  .progress-label strong { color: var(--navy); }
+  .progress-bar-outer {
+    flex: 1; height: 6px; background: var(--border); border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold));
+    width: 0%; transition: width 0.5s ease;
+    border-radius: 99px;
+  }
+
+  /* ═══════════════ DAY TABS ═══════════════ */
+  .day-tabs {
+    max-width: 900px; margin: 0 auto;
+    padding: 24px 24px 0;
+    display: flex; gap: 10px;
+  }
+  .day-tab {
+    flex: 1; padding: 16px 18px; cursor: pointer;
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .day-tab:hover { background: var(--paper); }
+  .day-tab.active {
+    background: var(--navy); border-color: var(--navy);
+  }
+  .day-tab.active .day-tab-title,
+  .day-tab.active .day-tab-label { color: #fff; }
+  .day-tab.active .day-tab-label { color: var(--gold-lt); }
+  .day-tab-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .day-tab-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px; font-weight: 400; color: var(--navy);
+    line-height: 1.15;
+  }
+  .day-tab-status {
+    position: absolute; right: 12px; top: 12px;
+    font-size: 14px; color: var(--gold);
+  }
+  .day-tab.complete .day-tab-status::before { content: "✓"; color: var(--success); }
+
+  /* ═══════════════ MAIN CONTENT ═══════════════ */
+  main {
+    max-width: 900px; margin: 0 auto;
+    padding: 0 24px 60px;
+    background: #fff;
+    min-height: 60vh;
+    border: 1.5px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 4px 16px rgba(15,36,73,0.06);
+  }
+
+  .day-content { display: none; padding: 32px 28px; }
+  .day-content.active { display: block; }
+
+  /* Section block */
+  .section {
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .section-header {
+    background: var(--paper);
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; user-select: none;
+  }
+  .section-header:hover { background: var(--gold-lt); }
+  .section-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 30px; color: var(--gold); font-weight: 400;
+    font-style: italic; line-height: 1;
+    flex-shrink: 0; min-width: 32px;
+  }
+  .section-title-wrap { flex: 1; }
+  .section-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 3px;
+  }
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px; font-weight: 400; color: var(--navy);
+    line-height: 1.15;
+  }
+  .section-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted); letter-spacing: 1.5px;
+    background: #fff; padding: 3px 8px; border-radius: 4px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .section-chevron {
+    font-size: 14px; color: var(--navy); transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .section.collapsed .section-chevron { transform: rotate(-90deg); }
+  .section-body { padding: 24px 24px 20px; }
+  .section.collapsed .section-body { display: none; }
+
+  /* Typography inside sections */
+  .section-body p {
+    font-size: 15px; color: #2A3545; line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .section-body p strong { color: var(--navy); font-weight: 600; }
+  .section-body p em { font-style: italic; color: var(--teal); }
+
+  /* Callout boxes */
+  .callout {
+    margin: 16px 0;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px; line-height: 1.6;
+  }
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+    font-weight: 500;
+  }
+  .callout.insight { background: #EBF2F9; border-left: 3px solid var(--navy); }
+  .callout.insight .callout-label { color: var(--navy); }
+  .callout.tip { background: #F3F9EF; border-left: 3px solid var(--sage); }
+  .callout.tip .callout-label { color: var(--sage); }
+  .callout.warn { background: #FDEEE9; border-left: 3px solid var(--coral); }
+  .callout.warn .callout-label { color: var(--coral); }
+  .callout.key { background: #FFF8E8; border-left: 3px solid var(--gold); }
+  .callout.key .callout-label { color: #8B6A1E; }
+
+  /* Data boxes / blueprint */
+  .blueprint-table {
+    display: grid; grid-template-columns: 2fr 1fr 1.2fr;
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .blueprint-table > div {
+    background: #fff; padding: 10px 14px; font-size: 13px;
+  }
+  .bp-head {
+    background: var(--navy) !important; color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px !important; letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 500;
+  }
+  .bp-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500; color: var(--teal);
+  }
+  .bp-big {
+    background: #FFF8E8 !important;
+    border-left: 3px solid var(--gold);
+    font-weight: 600;
+  }
+
+  /* List styles */
+  .section-body ul, .section-body ol {
+    margin: 10px 0 16px 0;
+    padding-left: 22px;
+  }
+  .section-body li {
+    font-size: 14.5px; color: #2A3545; line-height: 1.7;
+    margin-bottom: 6px;
+  }
+  .section-body li strong { color: var(--navy); }
+
+  /* Numbered steps */
+  .steps-list {
+    list-style: none !important; padding-left: 0 !important;
+    counter-reset: step-count;
+  }
+  .steps-list li {
+    padding: 12px 14px 12px 44px; position: relative;
+    background: var(--paper); border-radius: 7px;
+    margin-bottom: 8px; border-left: 3px solid var(--teal);
+    counter-increment: step-count;
+  }
+  .steps-list li::before {
+    content: counter(step-count);
+    position: absolute; left: 12px; top: 50%;
+    transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--teal); color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Item set walkthrough */
+  .item-set {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px; margin: 16px 0;
+  }
+  .item-set-header {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px; color: var(--navy);
+    margin-bottom: 6px; font-style: italic;
+  }
+  .item-set-scenario {
+    font-size: 14px; color: #2A3545; line-height: 1.6;
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px; background: #fff;
+    border-radius: 6px; margin: 10px 0;
+  }
+
+  /* Question block */
+  .question-block {
+    border: 1.5px solid var(--border); border-radius: 10px;
+    margin: 14px 0; overflow: hidden;
+    background: #fff;
+  }
+  .qb-header {
+    background: var(--navy); color: #fff;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .qb-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 1.5px; font-weight: 500;
+  }
+  .qb-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px;
+    color: var(--gold-lt); text-transform: uppercase;
+  }
+  .qb-body { padding: 16px 18px; }
+  .qb-stem {
+    font-size: 14.5px; color: var(--ink); line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .qb-choices {
+    list-style: none; padding: 0;
+  }
+  .qb-choices li {
+    padding: 8px 12px 8px 36px; margin-bottom: 6px !important;
+    border: 1px solid var(--border); border-radius: 6px;
+    font-size: 13.5px; line-height: 1.5;
+    position: relative;
+    cursor: pointer; transition: all 0.15s;
+    background: #fff;
+  }
+  .qb-choices li:hover { background: var(--paper); }
+  .qb-choices li::before {
+    content: attr(data-letter);
+    position: absolute; left: 10px; top: 8px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--border); color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qb-choices li.selected {
+    background: var(--gold-lt); border-color: var(--gold);
+  }
+  .qb-choices li.selected::before {
+    background: var(--gold); color: #fff;
+  }
+  .qb-choices li.correct-reveal {
+    background: #E8F5EC; border-color: var(--success);
+  }
+  .qb-choices li.correct-reveal::before {
+    background: var(--success); color: #fff; content: "✓";
+  }
+  .qb-choices li.wrong-reveal {
+    background: #FDEEE9; border-color: var(--coral);
+    opacity: 0.7;
+  }
+  .qb-reveal {
+    display: none; margin-top: 14px;
+    padding: 12px 14px; border-radius: 7px;
+    background: #F3F9EF; border-left: 3px solid var(--sage);
+    font-size: 13px; color: #2A3545; line-height: 1.6;
+  }
+  .qb-reveal.shown { display: block; }
+  .qb-reveal strong { color: var(--sage); }
+
+  .reveal-btn {
+    display: inline-block;
+    background: var(--navy); color: #fff;
+    padding: 8px 16px; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 1px;
+    cursor: pointer; border: none;
+    text-transform: uppercase; font-weight: 500;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .reveal-btn:hover { background: var(--navy-dk); }
+  .reveal-btn.revealed {
+    background: var(--border); color: var(--muted); cursor: default;
+  }
+
+  /* CER structure */
+  .cer-grid {
+    display: grid; gap: 10px;
+    margin: 14px 0;
+  }
+  .cer-card {
+    background: var(--paper);
+    border-left: 4px solid var(--navy);
+    border-radius: 7px;
+    padding: 12px 16px;
+  }
+  .cer-card.c { border-color: var(--coral); }
+  .cer-card.e { border-color: var(--gold); }
+  .cer-card.r { border-color: var(--teal); }
+  .cer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; font-weight: 600;
+    margin-bottom: 5px; color: var(--navy);
+  }
+  .cer-card.c .cer-label { color: var(--coral); }
+  .cer-card.e .cer-label { color: #8B6A1E; }
+  .cer-card.r .cer-label { color: var(--teal); }
+  .cer-card p { font-size: 13.5px !important; margin-bottom: 0 !important; }
+
+  /* CR rubric box */
+  .rubric {
+    background: var(--paper);
+    border-radius: 8px; padding: 14px 16px;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+  }
+  .rubric-row {
+    display: grid; grid-template-columns: 60px 1fr;
+    gap: 12px; padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .rubric-row:last-child { border-bottom: none; }
+  .rubric-score {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px; color: var(--navy); font-weight: 400;
+    text-align: center;
+  }
+  .rubric-score.good { color: var(--success); }
+  .rubric-score.bad { color: var(--coral); }
+  .rubric-desc { font-size: 13px; line-height: 1.5; color: #2A3545; }
+
+  /* Check-in */
+  .checkin {
+    margin: 24px 0;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #FFF8E8 0%, #FFF 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+  }
+  .checkin h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px; color: var(--navy); font-style: italic;
+    margin-bottom: 8px;
+  }
+  .checkin p {
+    font-size: 14px; color: #2A3545; margin-bottom: 10px;
+  }
+  .checkin-btn {
+    padding: 10px 18px; background: var(--gold); color: #fff;
+    border: none; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .checkin-btn:hover { background: #B18423; }
+  .checkin-btn.done {
+    background: var(--success); cursor: default;
+  }
+  .checkin-btn.done::before { content: "✓ "; }
+
+  /* Figures */
+  .figure-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    letter-spacing: 1px; text-transform: uppercase;
+    text-align: center; margin: 6px 0 14px;
+  }
+  .fig-desc {
+    background: #fff; border: 1px dashed var(--border);
+    padding: 14px 16px; border-radius: 7px;
+    font-size: 13.5px; color: #2A3545; line-height: 1.6;
+    margin: 10px 0;
+    font-style: italic;
+  }
+  .fig-desc strong { font-style: normal; color: var(--navy); }
+
+  /* Completion banner */
+  .complete-banner {
+    display: none;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    color: #fff; border-radius: 12px;
+    padding: 24px 28px; text-align: center;
+    margin: 28px 0 10px;
+  }
+  .complete-banner h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px; font-weight: 400; font-style: italic;
+    margin-bottom: 8px;
+  }
+  .complete-banner p {
+    font-size: 14px; opacity: 0.9; margin-bottom: 14px;
+  }
+  .complete-banner.shown { display: block; }
+
+  /* Domain cards */
+  .domain-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .domain-card {
+    padding: 14px 16px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    position: relative; overflow: hidden;
+  }
+  .domain-card::before {
+    content: ""; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--color);
+  }
+  .domain-card.d1 { --color: var(--teal); }
+  .domain-card.d2 { --color: var(--sage); }
+  .domain-card.d3 { --color: var(--gold); }
+  .domain-card.d4 { --color: var(--coral); }
+  .domain-pct {
+    font-family: 'Instrument Serif', serif;
+    font-size: 30px; font-weight: 400; color: var(--ink);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .domain-name {
+    font-size: 13px; font-weight: 600; color: var(--navy);
+    margin-bottom: 4px; line-height: 1.3;
+  }
+  .domain-hint {
+    font-size: 11.5px; color: var(--muted); line-height: 1.4;
+  }
+
+  /* Strategy cards */
+  .strategy-card {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .strategy-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 34px; color: var(--gold);
+    font-style: italic; line-height: 0.9;
+    flex-shrink: 0; min-width: 32px;
+  }
+  .strategy-content { flex: 1; }
+  .strategy-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 17px; font-weight: 400; color: var(--navy);
+    margin-bottom: 4px; font-style: italic;
+  }
+  .strategy-desc {
+    font-size: 13.5px; color: #2A3545; line-height: 1.55;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    color: var(--muted); text-transform: uppercase;
+    max-width: 900px; margin: 0 auto;
+  }
+
+  @media (max-width: 640px) {
+    .day-tab-title { font-size: 15px; }
+    .section-header { gap: 10px; padding: 14px; }
+    .section-num { font-size: 24px; }
+    .section-title { font-size: 18px; }
+    .section-body { padding: 18px 16px; }
+    .blueprint-table { grid-template-columns: 1fr; }
+    .hero-meta { font-size: 9px; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">MYP Biology · Grade 9 · DCI</span>
+    <h1>DC CAPE Biology<br><em>Crash Course</em></h1>
+    <p class="hero-sub">Two days of self-paced work to get you ready for the DC Science Assessment. You'll learn what the test looks like, practice real released questions, and sharpen the thinking moves that score points.</p>
+    <div class="hero-meta">
+      <span>Day 1 · <strong>Monday</strong></span>
+      <span>Day 2 · <strong>Wednesday</strong></span>
+      <span>~65 min each</span>
+      <span>Companion Doc <strong>required</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <span class="progress-label">Progress · <strong id="progressCount">0 of 14</strong></span>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+    <span class="progress-label" id="progressPct">0%</span>
+  </div>
+</div>
+
+<!-- DAY TABS -->
+<div class="day-tabs">
+  <div class="day-tab active" id="tab1" onclick="switchDay(1)">
+    <span class="day-tab-label">Day 1 · Monday</span>
+    <span class="day-tab-title">Test Anatomy + Finches</span>
+    <span class="day-tab-status"></span>
+  </div>
+  <div class="day-tab" id="tab2" onclick="switchDay(2)">
+    <span class="day-tab-label">Day 2 · Wednesday</span>
+    <span class="day-tab-title">Content + Redwoods</span>
+    <span class="day-tab-status"></span>
+  </div>
+</div>
+
+<main>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- DAY 1: MONDAY                                        -->
+<!-- ════════════════════════════════════════════════════ -->
+<div class="day-content active" id="day1">
+
+  <!-- S1.1 — Orientation -->
+  <div class="section" id="s1-1">
+    <div class="section-header" onclick="toggleSection('s1-1')">
+      <div class="section-num">01</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Start here · orientation</div>
+        <div class="section-title">What is the DC CAPE Biology Test?</div>
+      </div>
+      <div class="section-time">5 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>The DC CAPE Science Assessment is the test you take at the end of MYP Biology. Your score is part of your school's record and it shows what you learned this year. But here's the thing — <strong>this test doesn't look like a normal science test</strong>. There are no questions like "Define mitosis" or "List the 4 bases of DNA."</p>
+
+      <div class="callout key">
+        <div class="callout-label">🔑 The key insight</div>
+        Every question on this test is about <strong>using science to make sense of something</strong>. You'll be given a scenario — data from a real study, a diagram of a process, a graph showing results — and asked to use biology to explain what's happening, predict what will happen next, or argue for or against a claim.
+      </div>
+
+      <p>The test is built around what's called <em>three-dimensional learning</em>. Every question tests you on three things at once:</p>
+
+      <ul>
+        <li><strong>Content (DCI)</strong> — the biology you've learned (cells, genetics, evolution, ecosystems)</li>
+        <li><strong>Practice (SEP)</strong> — what scientists <em>do</em> with content (model, analyze, argue, explain)</li>
+        <li><strong>Big ideas (CCC)</strong> — patterns that cut across all of science (cause/effect, energy/matter flow, systems)</li>
+      </ul>
+
+      <p>You don't need to memorize those three letters. You just need to know that questions won't just ask "what do you know" — they'll ask "what can you <em>do</em> with what you know."</p>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Open your <strong>DC CAPE Companion Doc</strong> (shared in Toddle). Answer <strong>Section 1: Warm-up</strong>. You'll summarize what "three-dimensional learning" means in your own words.
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 1 complete?</h3>
+        <p>Only click when you've read everything and answered Section 1 in your companion doc.</p>
+        <button class="checkin-btn" onclick="markComplete(this, 'c1-1')">Mark Section 1 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1.2 — Blueprint -->
+  <div class="section" id="s1-2">
+    <div class="section-header" onclick="toggleSection('s1-2')">
+      <div class="section-num">02</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Know what's tested</div>
+        <div class="section-title">The Biology Blueprint — What's On the Test</div>
+      </div>
+      <div class="section-time">7 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>The DC CAPE Biology test covers <strong>four content domains</strong>. They are NOT weighted equally. Here's exactly how many points come from each area:</p>
+
+      <div class="domain-grid">
+        <div class="domain-card d1">
+          <div class="domain-pct">30–35%</div>
+          <div class="domain-name">Ecosystems</div>
+          <div class="domain-hint">Food webs, energy flow, carbon/nitrogen cycles, biodiversity, interdependence</div>
+        </div>
+        <div class="domain-card d2">
+          <div class="domain-pct">25–35%</div>
+          <div class="domain-name">From Molecules to Organisms</div>
+          <div class="domain-hint">Cells, photosynthesis, cellular respiration, body systems, growth</div>
+        </div>
+        <div class="domain-card d4">
+          <div class="domain-pct">20–30%</div>
+          <div class="domain-name">Biological Evolution</div>
+          <div class="domain-hint">Natural selection, adaptation, common ancestry, speciation</div>
+        </div>
+        <div class="domain-card d3">
+          <div class="domain-pct">10–15%</div>
+          <div class="domain-name">Heredity</div>
+          <div class="domain-hint">DNA, genes, inheritance, mutations, Punnett squares</div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <div class="callout-label">💡 Strategic takeaway</div>
+        <strong>Ecosystems + Molecules to Organisms + Evolution = 75–100% of the test.</strong> Genetics is important, but it's the smallest slice. If you have to spend extra review time, don't pour it all into Unit 5 — make sure you're solid on the other three too.
+      </div>
+
+      <p><strong>Test structure you'll see:</strong></p>
+      <ul>
+        <li>The test is taken on a computer in the <strong>Pearson TestNav</strong> app</li>
+        <li>It's organized into <strong>clusters</strong> — sets of 5–6 linked questions about one scenario</li>
+        <li>Each cluster starts easy and gets harder (we'll unpack this in the next section)</li>
+        <li>Most questions are multiple choice or "technology-enhanced" (drag-drop, fill-in, multi-select)</li>
+        <li><strong>12 questions on the whole test are constructed response</strong> — you type a full written answer. These are the highest-point questions, worth 3 points each</li>
+      </ul>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Answer <strong>Section 2: Blueprint</strong> — which two domains are you most confident in? Which two will you need to review more? Be honest.
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 2 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c1-2')">Mark Section 2 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1.3 — Cluster Anatomy -->
+  <div class="section" id="s1-3">
+    <div class="section-header" onclick="toggleSection('s1-3')">
+      <div class="section-num">03</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">The most important concept</div>
+        <div class="section-title">How Clusters Work — The Hidden Pattern</div>
+      </div>
+      <div class="section-time">10 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>This section contains the single most useful thing you can learn about this test. Every cluster on the DC CAPE Biology assessment follows the <strong>same secret pattern</strong>. If you know the pattern, you can pace yourself and anticipate what's coming.</p>
+
+      <div class="callout key">
+        <div class="callout-label">🔑 The cluster pattern</div>
+        Every cluster has <strong>6 questions that get progressively harder</strong>:
+        <ul style="margin: 8px 0 0 0; padding-left: 18px;">
+          <li><strong>Q1:</strong> Level 2 — Easy warm-up (usually multiple choice, reads the diagram)</li>
+          <li><strong>Q2–3:</strong> Level 3 — Medium (uses evidence, applies the model)</li>
+          <li><strong>Q4–5:</strong> Level 3 — Medium–hard (argues from evidence, completes a claim)</li>
+          <li><strong>Q6:</strong> Level 4 — The big one. Always a <strong>3-part constructed response</strong> worth 3 points.</li>
+        </ul>
+      </div>
+
+      <p>This means:</p>
+      <ul>
+        <li>When you see a cluster start, <strong>don't panic</strong>. Q1 is going to be friendly.</li>
+        <li>By Q4-5 it gets harder — this is normal, not a sign you're lost.</li>
+        <li>The final question is <strong>always</strong> the hardest, always 3-part, always 3 points. Save energy for it.</li>
+      </ul>
+
+      <p><strong>The stimulus (the scenario) also comes in layers:</strong> Stimulus 1, Stimulus 2, Stimulus 3 — each one adds a new figure. Questions reference specific figures ("Based on Figure 3..."). <em>Always go back and look at the right figure</em> — don't try to answer from memory.</p>
+
+      <div class="callout tip">
+        <div class="callout-label">✅ Strategy: the "figure check"</div>
+        If a question says "Based on Figure 2..." and you're not looking at Figure 2, STOP. Scroll up. Look at the figure. <em>Then</em> answer. Students lose points all the time by skipping this step.
+      </div>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Answer <strong>Section 3: Cluster Pattern</strong>. Sketch or describe the 6-question pattern in your own words. This is a cheat sheet for yourself.
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 3 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c1-3')">Mark Section 3 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1.4 — Galapagos Finches -->
+  <div class="section" id="s1-4">
+    <div class="section-header" onclick="toggleSection('s1-4')">
+      <div class="section-num">04</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Practice · real released item set</div>
+        <div class="section-title">Galápagos Finches — Walking Through a Real Cluster</div>
+      </div>
+      <div class="section-time">25 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>This is an <strong>actual item set released by OSSE</strong> — the same kind you'll see on your DC CAPE test. It's about evolution (NGSS standards HS-LS4-4 and HS-LS4-5). Read the scenario carefully, then work through each question. Answers are hidden — don't click "reveal" until you've tried it first.</p>
+
+      <div class="item-set">
+        <div class="item-set-header">The Scenario: Darwin's Finches</div>
+        <div class="item-set-scenario">
+          Students at a museum observed a special collection of birds with different-sized beaks. They learned the birds were all finches from the Galápagos Islands and likely shared a common ancestor. They wondered why the birds had such a variety of beak sizes. They learned that <strong>each type of beak is adapted to eating different types of food</strong>. Beaks with a greater beak depth are better adapted to eating larger seeds with thick shells. "Beak depth" is the distance between the top and bottom of the beak.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 1</strong> — Shows different finch beak types matched with their food: small beaks eat insects/grubs/leaves; medium beaks eat fruit; large/deep beaks eat seeds.
+        </div>
+
+        <div class="item-set-scenario" style="margin-top:14px;">
+          The finches on the Galápagos Islands are isolated from mainland finches. Scientists observed changes over many years. During this time, a severe drought killed off many finches. Food was scarce — among the plants that still made seeds, most were <strong>large with thick shells</strong>.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 2</strong> — Two bar graphs showing percentage of finches by beak depth <em>before</em> vs. <em>after</em> the drought. Before: most finches had 8–10 mm beaks. After: most finches had 10–12 mm beaks. The distribution clearly shifted toward deeper beaks.
+        </div>
+
+        <div class="item-set-scenario" style="margin-top:14px;">
+          Scientists also tracked beak depth from parents to offspring.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 3</strong> — Scatterplot showing parent beak depth (x-axis, 7–11 mm) vs. offspring beak depth (y-axis, 7–11 mm). The points form a clear straight line — <strong>offspring beak depth closely matches parent beak depth</strong>. Deep-beak parents → deep-beak offspring.
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 1</span>
+          <span class="qb-meta">PLD 2 · 1 point · Multiple Choice</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">Based on Figures 1 and 2, which type of beak is best suited to drought conditions?</div>
+          <ul class="qb-choices" data-qid="q1-1" data-answer="A">
+            <li data-letter="A" onclick="pickChoice(this)">large-depth beak for eating seeds</li>
+            <li data-letter="B" onclick="pickChoice(this)">small-depth beak for eating leaves</li>
+            <li data-letter="C" onclick="pickChoice(this)">small-depth beak for eating insects</li>
+            <li data-letter="D" onclick="pickChoice(this)">medium-depth beak for eating fruit</li>
+          </ul>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r1-1')">Check My Answer</button>
+          <div class="qb-reveal" id="r1-1">
+            <strong>Correct: A.</strong> During the drought, only large seeds with thick shells remained. Finches with large, deep beaks could still crack them and survive. The other beaks are adapted to foods (leaves, insects, fruit) that became scarce. This is classic natural selection — the environment changed, and the trait that gave survival advantage shifted.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 2</span>
+          <span class="qb-meta">PLD 3 · 1 point · Multiple Choice</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">How would the population of finches likely have changed if the drought had lasted more than five years?</div>
+          <ul class="qb-choices" data-qid="q1-2" data-answer="C">
+            <li data-letter="A" onclick="pickChoice(this)">The population would have gradually decreased and then died out.</li>
+            <li data-letter="B" onclick="pickChoice(this)">The population would have rapidly increased and developed smaller beaks.</li>
+            <li data-letter="C" onclick="pickChoice(this)">The population would have decreased and have tended to have deeper beaks.</li>
+            <li data-letter="D" onclick="pickChoice(this)">The population would have increased when all finches switched to eating large seeds.</li>
+          </ul>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r1-2')">Check My Answer</button>
+          <div class="qb-reveal" id="r1-2">
+            <strong>Correct: C.</strong> Deep-beak finches have the survival advantage in drought, so they'll reproduce more and pass that trait on. Over time, the population trends toward deeper beaks. A is wrong — some finches survive. B is wrong — beaks go DEEPER, not smaller. D is wrong — most finches can't switch foods; they're anatomically limited.
+            <br><br><strong>Watch for:</strong> This question tests cause-and-effect reasoning. It's not asking what WILL happen, but what's MOST LIKELY given the evidence.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 3</span>
+          <span class="qb-meta">PLD 3 · 1 point · Fill-in-the-blank</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">Complete the sentence: <em>"Based on Figure 2, finches with [A] mm beaks have about [B] chance of survival during a drought compared to pre-drought conditions. This advantageous trait will be passed to more offspring."</em></div>
+          <p style="font-size:13px; color: var(--muted); margin-top:4px;">Option A: "7.0–8.0 mm" or "10.0–11.0 mm"<br>Option B: "the same" or "two times the"</p>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r1-3')">Check My Answer</button>
+          <div class="qb-reveal" id="r1-3">
+            <strong>Correct:</strong> "finches with <strong>10.0–11.0 mm</strong> beaks have about <strong>two times the</strong> chance of survival during a drought..."
+            <br><br>Look back at Figure 2. Before the drought, very few finches had 10–11 mm beaks. After the drought, their share of the population roughly doubled. That's the survival advantage — they weren't dying off like the smaller-beaked finches.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4-5 summary -->
+      <div class="callout tip">
+        <div class="callout-label">📊 Questions 4 & 5 (skipping for time)</div>
+        These middle questions test the same idea in different ways — matching statements to "supports the claim" or "does not support the claim" based on the data. They build your argument skills before the big final question.
+      </div>
+
+      <!-- Q6 — The big one -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 6 — Constructed Response</span>
+          <span class="qb-meta">PLD 4 · 3 points · The Big One</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">
+            A student considers a <strong>hypothetical scenario</strong> where scientists observe an unexpected DECREASE in the average beak depth of finches during a drought.
+            <br><br>
+            <strong>Use the information to complete these tasks:</strong>
+            <ul style="margin:10px 0;">
+              <li>Use Figure 1 to explain one possible reason why this might happen.</li>
+              <li>Predict how natural selection would affect the reproductive success of an individual finch with a smaller beak depth in this scenario.</li>
+              <li>Use the data in Figure 3 to identify a cause-and-effect relationship between parent and offspring beak depth. Then explain how this relationship may affect future generations of finches.</li>
+            </ul>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">⚠️ This is the pattern you MUST memorize</div>
+            Every constructed response on DC CAPE looks like this: <strong>three bullet points, each asking you to do something different</strong> (explain, predict, identify, etc.). You must answer <strong>all three</strong> to get full credit. Score 3/2/1/0 based on how many parts you nail.
+          </div>
+
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r1-6')">Reveal the model answer</button>
+          <div class="qb-reveal" id="r1-6">
+            <strong>Model 3-point response (from OSSE):</strong>
+            <br><br>
+            <strong>Bullet 1:</strong> Figure 1 shows finches have beaks adapted to specific diets. If beak depths are decreasing, there must be a survival advantage for smaller beaks — maybe a new food source became available that smaller-beaked finches could access better.
+            <br><br>
+            <strong>Bullet 2:</strong> Natural selection favors traits that help survival in the current environment. Finches with smaller beaks in this scenario would have better access to food, higher survival, and more reproductive success.
+            <br><br>
+            <strong>Bullet 3:</strong> Figure 3 shows offspring beak depth closely matches parent beak depth (a cause-and-effect relationship through inheritance). If smaller-beaked finches reproduce more successfully, their smaller-beaked offspring will dominate future generations, shifting the population toward smaller beaks.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Answer <strong>Section 4: Finches Practice</strong>. Write your own CR response to Q6 BEFORE clicking reveal. Then compare your response to the model. What did you get right? What did you miss?
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 4 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c1-4')">Mark Section 4 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1.5 — CER -->
+  <div class="section" id="s1-5">
+    <div class="section-header" onclick="toggleSection('s1-5')">
+      <div class="section-num">05</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Test-taking skill</div>
+        <div class="section-title">The CER Framework — Writing 3-Point Answers</div>
+      </div>
+      <div class="section-time">10 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>The constructed response questions (Q6 in every cluster) are where most students lose points. Good news: there's a formula. It's called <strong>CER — Claim, Evidence, Reasoning</strong>. Use it every single time.</p>
+
+      <div class="cer-grid">
+        <div class="cer-card c">
+          <div class="cer-label">C · Claim</div>
+          <p>A <strong>direct statement</strong> that answers the question. No hedging. No "I think." Just state what's true based on the data. One sentence.</p>
+        </div>
+        <div class="cer-card e">
+          <div class="cer-label">E · Evidence</div>
+          <p>The <strong>specific data</strong> from the figures that supports your claim. Reference the figure by number. Use real numbers, trends, or observations from the stimulus.</p>
+        </div>
+        <div class="cer-card r">
+          <div class="cer-label">R · Reasoning</div>
+          <p>The <strong>biology that connects</strong> your evidence to your claim. This is where you use vocabulary like <em>natural selection, photosynthesis, alleles, energy flow</em>. Explain WHY the evidence supports the claim.</p>
+        </div>
+      </div>
+
+      <p><strong>Example applied to Q6 (Finches):</strong></p>
+      <div class="callout tip">
+        <div class="callout-label">✍️ CER in action</div>
+        <strong>Claim:</strong> If small-beaked finches are surviving the drought, there must be a new food source they can access.<br><br>
+        <strong>Evidence:</strong> Figure 1 shows different beaks are adapted to different foods — small beaks eat insects, grubs, and leaves, while deep beaks eat large seeds.<br><br>
+        <strong>Reasoning:</strong> Natural selection favors traits that help an organism survive in its current environment. If the environment shifted so that insects or soft fruit became abundant, small-beaked finches would have the advantage instead of deep-beaked ones. Their higher reproductive success would pass the small-beak trait to more offspring.
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-label">⚠️ Common CR mistakes to avoid</div>
+        <ul style="margin:4px 0 0 0; padding-left:18px;">
+          <li><strong>Skipping parts</strong> — if there are 3 bullets, write 3 sections. Label them if you need to.</li>
+          <li><strong>Forgetting to reference figures</strong> — "Figure 2 shows..." not "the graph shows..."</li>
+          <li><strong>Only restating the question</strong> — say something NEW using biology vocabulary.</li>
+          <li><strong>One-sentence answers</strong> — 3 points = 3 sentences minimum, usually more.</li>
+        </ul>
+      </div>
+
+      <p><strong>The 3-point rubric is simple:</strong></p>
+      <div class="rubric">
+        <div class="rubric-row">
+          <div class="rubric-score good">3</div>
+          <div class="rubric-desc">All 3 parts answered correctly</div>
+        </div>
+        <div class="rubric-row">
+          <div class="rubric-score">2</div>
+          <div class="rubric-desc">Any 2 parts answered correctly</div>
+        </div>
+        <div class="rubric-row">
+          <div class="rubric-score">1</div>
+          <div class="rubric-desc">Any 1 part answered correctly</div>
+        </div>
+        <div class="rubric-row">
+          <div class="rubric-score bad">0</div>
+          <div class="rubric-desc">Blank, incorrect, or irrelevant</div>
+        </div>
+      </div>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Answer <strong>Section 5: CER Practice</strong>. Rewrite your Q6 response from the Finches set using the CER framework. Label your Claim, Evidence, and Reasoning.
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 5 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c1-5')">Mark Section 5 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1.6 — Day 1 Wrap -->
+  <div class="section" id="s1-6">
+    <div class="section-header" onclick="toggleSection('s1-6')">
+      <div class="section-num">06</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">End of Day 1</div>
+        <div class="section-title">Wrap-up — What Did You Learn?</div>
+      </div>
+      <div class="section-time">5 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>You've covered the structural knowledge most students never get: you know what the test looks like, how clusters work, and how to write CR answers. That's a huge head start. Wednesday we'll refresh the content and walk through a second real cluster.</p>
+
+      <p><strong>Today's key takeaways:</strong></p>
+      <ul>
+        <li>Questions are built on <strong>scenarios</strong> (phenomena), not memorized facts</li>
+        <li><strong>Ecosystems (30–35%) + Molecules to Organisms (25–35%) + Evolution (20–30%)</strong> = most of the test</li>
+        <li>Every cluster has <strong>6 questions that get harder</strong>; Q6 is always a 3-part CR worth 3 points</li>
+        <li><strong>CER = Claim, Evidence, Reasoning.</strong> Use it for every CR.</li>
+        <li>Always <strong>check the figure</strong> the question is pointing you to</li>
+      </ul>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Finish the companion doc for today</div>
+        Complete <strong>Section 6: Day 1 Reflection</strong> — what was the MOST helpful thing you learned today? What is ONE question you have for Mr. Patel? He'll answer them when he's back.
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Day 1 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c1-6')">Mark Section 6 Complete</button>
+      </div>
+
+      <div class="complete-banner" id="day1-complete">
+        <h3>Day 1 complete!</h3>
+        <p>You've finished Monday's crash course. Your progress is saved. Wednesday: content review + Albino Redwoods walkthrough.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end day 1 -->
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- DAY 2: WEDNESDAY                                     -->
+<!-- ════════════════════════════════════════════════════ -->
+<div class="day-content" id="day2">
+
+  <!-- S2.1 — Welcome back -->
+  <div class="section" id="s2-1">
+    <div class="section-header" onclick="toggleSection('s2-1')">
+      <div class="section-num">01</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Welcome back</div>
+        <div class="section-title">Day 2 — Putting It All Together</div>
+      </div>
+      <div class="section-time">3 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>Today is about <strong>applying</strong> what you learned Monday. You're going to:</p>
+      <ul>
+        <li>Quick review the biology content from each of the 4 domains</li>
+        <li>Walk through a second real item set: <strong>Albino Redwoods</strong> (photosynthesis + matter/energy flow)</li>
+        <li>Build a personal strategy sheet for test day</li>
+        <li>Write questions for Mr. Patel about anything still unclear</li>
+      </ul>
+
+      <p>Stay in Day 2 on this page. Scroll down through each section in order. Answer the companion doc as you go — it's the evidence of your work.</p>
+
+      <div class="checkin">
+        <h3>Check-in: Ready to start?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c2-1')">Let's Go</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2.2 — Content refresh -->
+  <div class="section" id="s2-2">
+    <div class="section-header" onclick="toggleSection('s2-2')">
+      <div class="section-num">02</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Content review · all 4 domains</div>
+        <div class="section-title">Biology in 15 Minutes — The Big Ideas</div>
+      </div>
+      <div class="section-time">15 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>This is a rapid refresh. You already learned all of this. The goal is to make sure the key ideas are loaded into your brain for test day. Read each domain below and note anything that feels rusty in your companion doc.</p>
+
+      <!-- Domain 1 -->
+      <div class="callout" style="background:#E8F4F4; border-left:3px solid var(--teal); padding:16px 20px;">
+        <div class="callout-label" style="color:var(--teal); font-size:11px;">🌍 Ecosystems (30–35%) · Biggest slice of the test</div>
+        <p style="margin-top:8px;"><strong>Energy flows, matter cycles.</strong> The sun is the ultimate energy source. Energy moves one-way through food chains (producer → consumer → decomposer), losing ~90% at each trophic level.</p>
+        <p><strong>Carbon cycle:</strong> CO₂ in atmosphere → photosynthesis → glucose in plants → eaten by consumers → respiration releases CO₂ back. Decomposition returns it too.</p>
+        <p><strong>Nitrogen cycle:</strong> Bacteria fix atmospheric N₂ into usable forms. Plants absorb as nitrates. Animals get it by eating plants. Decomposers return it to soil/air.</p>
+        <p><strong>Biodiversity:</strong> More species = more ecosystem resilience. Keystone species have outsized effects. Human actions (deforestation, pollution, climate change) disrupt these cycles.</p>
+        <p><strong>Test move:</strong> Expect to be given a diagram of a food web, nutrient cycle, or ecosystem change and asked what happens when one part is disrupted.</p>
+      </div>
+
+      <!-- Domain 2 -->
+      <div class="callout" style="background:#F3F9EF; border-left:3px solid var(--sage); padding:16px 20px;">
+        <div class="callout-label" style="color:var(--sage); font-size:11px;">🔬 From Molecules to Organisms (25–35%)</div>
+        <p style="margin-top:8px;"><strong>Photosynthesis (6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂):</strong> Plants convert light energy to chemical energy stored in glucose. Happens in chloroplasts, uses chlorophyll.</p>
+        <p><strong>Cellular respiration (C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP):</strong> All organisms break down glucose to release energy as ATP. Happens in mitochondria.</p>
+        <p><strong>Glucose → bigger molecules:</strong> C, H, and O atoms from glucose combine with other elements (like nitrogen from amino acids) to build proteins, DNA, lipids, and carbs.</p>
+        <p><strong>Body systems:</strong> Multicellular organisms have specialized cells → tissues → organs → systems working together (circulatory brings oxygen, digestive breaks down food, etc.)</p>
+        <p><strong>Test move:</strong> Expect to be given a diagram of photosynthesis/respiration/a cell and asked about inputs, outputs, or what happens when something is disrupted.</p>
+      </div>
+
+      <!-- Domain 3 -->
+      <div class="callout" style="background:#FDEEE9; border-left:3px solid var(--coral); padding:16px 20px;">
+        <div class="callout-label" style="color:var(--coral); font-size:11px;">🦎 Biological Evolution (20–30%)</div>
+        <p style="margin-top:8px;"><strong>Natural selection has 4 requirements:</strong> (1) variation in traits, (2) some traits give survival/reproductive advantage, (3) traits are heritable, (4) more offspring produced than survive.</p>
+        <p><strong>Adaptation:</strong> Over generations, advantageous traits become more common. Populations evolve, not individuals.</p>
+        <p><strong>Evidence for evolution:</strong> fossil record, homologous structures, DNA similarities, direct observation (like bacterial antibiotic resistance, Darwin's finches).</p>
+        <p><strong>Speciation:</strong> When populations become isolated (geographic barrier, new island), they evolve separately and can become new species.</p>
+        <p><strong>Extinction:</strong> Happens when environmental change is too fast/drastic for the species to adapt.</p>
+        <p><strong>Test move:</strong> Expect data showing population changes over time. Use the 4 requirements of natural selection to explain WHY the change happened.</p>
+      </div>
+
+      <!-- Domain 4 -->
+      <div class="callout" style="background:#FFF8E8; border-left:3px solid var(--gold); padding:16px 20px;">
+        <div class="callout-label" style="color:#8B6A1E; font-size:11px;">🧬 Heredity (10–15%) · Your Unit 4 & 5!</div>
+        <p style="margin-top:8px;"><strong>DNA → genes → proteins:</strong> DNA is copied (replication), then transcribed to mRNA, then translated to proteins. Proteins do everything.</p>
+        <p><strong>Alleles & inheritance:</strong> Dominant alleles (T) mask recessive alleles (t). Genotype (Tt) vs. phenotype (tall). Punnett squares predict offspring ratios.</p>
+        <p><strong>Mutations:</strong> Changes in DNA. Point mutations (one base), frameshifts (insertion/deletion), chromosomal. Some are neutral, some harmful, some beneficial — this is the raw material for evolution.</p>
+        <p><strong>Non-Mendelian:</strong> Incomplete dominance (pink flowers), codominance (AB blood), sex-linked traits (color blindness).</p>
+        <p><strong>Test move:</strong> Smallest slice of the test but still tested. Usually shows up as a pedigree, Punnett square, or a question about how a mutation affects an organism.</p>
+      </div>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Answer <strong>Section 7: Content Self-Check</strong>. Rate your confidence (1–5) for each of the 4 domains. Write down 1–2 terms you're rusty on so Mr. Patel can review with you.
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 2 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c2-2')">Mark Section 2 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2.3 — Albino Redwoods -->
+  <div class="section" id="s2-3">
+    <div class="section-header" onclick="toggleSection('s2-3')">
+      <div class="section-num">03</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Practice · second released item set</div>
+        <div class="section-title">Albino Redwoods — Your Turn to Drive</div>
+      </div>
+      <div class="section-time">30 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>This is your second real DC CAPE Biology item set. It's about photosynthesis and the flow of matter/energy (NGSS standards HS-LS1-5 and HS-LS1-6). Work more independently this time. Try every question before revealing the answer. Write your thinking in the companion doc.</p>
+
+      <div class="item-set">
+        <div class="item-set-header">The Scenario: Albino Redwood Trees</div>
+        <div class="item-set-scenario">
+          <strong>Albino redwoods</strong> are white-leafed <strong>parasites</strong> that can only grow when attached to a host tree. Normal redwoods live fine without a host. Scientists investigated why.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 1</strong> — Picture showing an albino (white-leafed) redwood attached to a normal (green) redwood.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 2</strong> — Diagram of the carbon cycle in normal redwoods: CO₂ ↔ live wood/dead wood/litter/roots/soil, with respiration releasing CO₂.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 3</strong> — Diagram showing photosynthesis produces glucose (C₆H₁₂O₆), which combines with nitrogen compounds absorbed from soil at the ribosome to make amino acids → proteins.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 4</strong> — Model of chlorophyll inside chloroplasts absorbing light energy and transferring electrons during photosynthesis.
+        </div>
+
+        <div class="fig-desc">
+          <strong>Figure 5</strong> — Bar graph comparing CO₂ assimilation in normal vs. albino redwoods during day vs. night. Normal redwoods: high positive assimilation during day, slightly negative at night. Albino redwoods: slightly negative during both day AND night (they release more CO₂ than they use).
+        </div>
+
+        <div class="item-set-scenario" style="margin-top:14px;">
+          Albino redwoods have white leaves because a <strong>genetic mutation blocks chlorophyll production</strong>. Normal redwoods have chlorophyll.
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 1</span>
+          <span class="qb-meta">PLD 2 · 1 point · Multiple Choice</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">Based on Figure 4, which statement best explains how the lack of chlorophyll affects energy and matter cycling in albino redwoods?</div>
+          <ul class="qb-choices" data-qid="q2-1" data-answer="B">
+            <li data-letter="A" onclick="pickChoice(this)">Albino redwoods cannot use chemical energy, so they use carbon dioxide directly to make proteins.</li>
+            <li data-letter="B" onclick="pickChoice(this)">Albino redwoods cannot absorb or transfer light energy, so they cannot use carbon dioxide to produce glucose.</li>
+            <li data-letter="C" onclick="pickChoice(this)">Albino redwoods can produce chemical energy only during the nighttime, so they absorb carbon dioxide only at night.</li>
+            <li data-letter="D" onclick="pickChoice(this)">Albino redwoods can store light energy for only a short time, so they absorb more carbon dioxide than normal redwoods do.</li>
+          </ul>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r2-1')">Check My Answer</button>
+          <div class="qb-reveal" id="r2-1">
+            <strong>Correct: B.</strong> Figure 4 shows chlorophyll's job: absorb light energy and transfer it to start photosynthesis. Without chlorophyll, no light energy capture. No light energy = no way to convert CO₂ + H₂O into glucose. This is why albino redwoods can't live on their own — they can't make food.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 2</span>
+          <span class="qb-meta">PLD 2 · 1 point · Multiple Choice</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">Based on Figure 3, how does carbon dioxide in the environment relate to the production of proteins in plants?</div>
+          <ul class="qb-choices" data-qid="q2-2" data-answer="A">
+            <li data-letter="A" onclick="pickChoice(this)">The atoms in carbon dioxide are used to form glucose, and glucose reacts with nitrogen to form the building blocks of proteins.</li>
+            <li data-letter="B" onclick="pickChoice(this)">The carbon dioxide molecules react with glucose to form ATP, and ATP is used as energy to form the building blocks of proteins.</li>
+            <li data-letter="C" onclick="pickChoice(this)">The atoms in carbon dioxide are destroyed during photosynthesis, and these atoms are replaced by nitrogen during protein synthesis.</li>
+            <li data-letter="D" onclick="pickChoice(this)">The carbon dioxide molecules provide energy to produce glucose, and glucose reacts with nitrogen compounds during protein synthesis.</li>
+          </ul>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r2-2')">Check My Answer</button>
+          <div class="qb-reveal" id="r2-2">
+            <strong>Correct: A.</strong> Follow the path in Figure 3: CO₂ atoms enter photosynthesis → get built into glucose (C₆H₁₂O₆) → glucose + nitrogen compounds from soil → amino acids → proteins. Atoms aren't destroyed (C is wrong). CO₂ doesn't provide energy (D is wrong) — light does.
+            <br><br><strong>Key idea:</strong> Matter is <em>conserved</em>. The carbon atoms in a protein came from a CO₂ molecule somewhere in the past.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 3</span>
+          <span class="qb-meta">PLD 3 · 2 points · Technology-Enhanced</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">The scientists use a model to explain what happens during photosynthesis in the daytime. Which THREE of the following correctly describe what occurs?</div>
+          <ul class="qb-choices" data-qid="q2-3" data-answer="multi">
+            <li data-letter="A" onclick="pickChoice(this, true)">Carbon assimilation increases.</li>
+            <li data-letter="B" onclick="pickChoice(this, true)">Carbon assimilation decreases.</li>
+            <li data-letter="C" onclick="pickChoice(this, true)">O₂ release increases.</li>
+            <li data-letter="D" onclick="pickChoice(this, true)">O₂ release decreases.</li>
+            <li data-letter="E" onclick="pickChoice(this, true)">Intake of light, CO₂, and H₂O increases.</li>
+            <li data-letter="F" onclick="pickChoice(this, true)">Intake of light, CO₂, and H₂O decreases.</li>
+          </ul>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r2-3')">Check My Answer</button>
+          <div class="qb-reveal" id="r2-3">
+            <strong>Correct: A, C, E.</strong> During the day, photosynthesis is running full speed. Inputs (light, CO₂, H₂O) all increase. Outputs (O₂ and stored carbon) increase. Figure 5 confirms: normal redwoods have high positive CO₂ assimilation during the day.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 4</span>
+          <span class="qb-meta">PLD 2 · 1 point · Fill-in-the-blank</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">Explain the trend for normal redwood trees at night. Complete the sentence:<br><br>"Carbon dioxide release in normal redwoods during the nighttime [A] compared to release during the daytime because the trees produce [B] they use."<br><br>Option A: "increases" / "decreases" / "stays the same"<br>Option B: "a greater amount of glucose than" / "the same amount of glucose as" / "a smaller amount of glucose than"</div>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r2-4')">Check My Answer</button>
+          <div class="qb-reveal" id="r2-4">
+            <strong>Correct:</strong> "Carbon dioxide release <strong>increases</strong> ... the trees produce <strong>a smaller amount of glucose than</strong> they use."
+            <br><br>At night, no light = no photosynthesis. But the tree is still doing cellular respiration (which releases CO₂). Without photosynthesis to absorb CO₂ and make glucose, the balance shifts — respiration wins and CO₂ release goes up.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 5</span>
+          <span class="qb-meta">PLD 3 · 2 points · Drag-and-Drop</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">Based on Figures 3, 4, and 5, determine how each type of redwood obtains the matter and energy needed to synthesize protein.</div>
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r2-5')">Check My Answer</button>
+          <div class="qb-reveal" id="r2-5">
+            <strong>Correct:</strong> To obtain matter and energy for protein synthesis:
+            <br><br>
+            <strong>Albino redwoods</strong> → consume glucose from OTHER organisms (host tree) and absorb oxygen from the air. They cannot make their own food.
+            <br><br>
+            <strong>Normal redwoods</strong> → produce glucose and oxygen from carbon dioxide, light, and water (photosynthesis).
+            <br><br>This is why albino redwoods are parasites — they rely on the host for the glucose they can't make themselves.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 — The Big One -->
+      <div class="question-block">
+        <div class="qb-header">
+          <span class="qb-num">Question 6 — Constructed Response</span>
+          <span class="qb-meta">PLD 3+ · 3 points · The Big One</span>
+        </div>
+        <div class="qb-body">
+          <div class="qb-stem">
+            <strong>New information:</strong> Redwood trees absorb cadmium, copper, and nickel from soil through their roots. High levels of these metals damage chloroplasts. A scientist compared half-albino redwoods (trees with both white and green leaves) to see how metals were distributed.
+            <br><br>
+            <strong>Figure 6</strong> showed that <strong>white leaves accumulated MUCH higher concentrations of toxic metals</strong> than green leaves on the same tree (200–300% higher).
+            <br><br>
+            <strong>Complete these tasks:</strong>
+            <ul style="margin: 10px 0;">
+              <li>Make a claim about toxic metal absorption in albino vs. normal redwoods. Provide evidence from Figure 6.</li>
+              <li>Predict how the growth of an albino tree affects the chloroplast health of its host tree — and how chloroplast health affects the host's ability to produce protein and energy.</li>
+              <li>Explain how the growth of an albino tree changes the flow of matter and energy INTO and OUT OF the host plant.</li>
+            </ul>
+          </div>
+
+          <div class="callout warn">
+            <div class="callout-label">⚠️ Use CER — and do this BEFORE revealing</div>
+            Write your 3-part response in your <strong>companion doc (Section 8)</strong>. Use CER for each bullet. Reference Figure 6 by name. Use biology vocabulary: chloroplast, glucose, photosynthesis, host, parasite.
+          </div>
+
+          <button class="reveal-btn" onclick="revealAnswer(this, 'r2-6')">Reveal the model 3-point answer</button>
+          <div class="qb-reveal" id="r2-6">
+            <strong>Model 3-point response (from OSSE):</strong>
+            <br><br>
+            <strong>Bullet 1:</strong> Albino redwoods absorb more toxic metals in their leaves than normal redwoods do. This is supported by Figure 6, which shows that white leaves of half-albino trees absorbed 200–300% higher levels of toxic metals than green leaves on the same tree.
+            <br><br>
+            <strong>Bullet 2:</strong> When an albino tree grows on a host, the albino can absorb and store more of the toxic metals, protecting the host's chloroplasts from damage. Healthy chloroplasts are vital because they absorb light energy and produce glucose through photosynthesis. Glucose is then used to build amino acids (building blocks of protein) and to produce energy (ATP) for cellular processes.
+            <br><br>
+            <strong>Bullet 3:</strong> The albino tree cannot do photosynthesis, so it takes glucose from the host — meaning the host produces glucose but doesn't keep all of it. Some is transferred to the albino. However, the albino may also be pulling in toxic metals that would otherwise harm the host. So the flow of matter (glucose out to albino; toxins away from host) and energy (host loses some chemical energy to albino) are both altered.
+            <br><br>
+            <strong>Self-score (0–3):</strong> How many of the 3 bullets did you nail? Write your self-score in your companion doc. Be honest.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Answer <strong>Section 8: Albino Redwoods CR</strong>. Write your full 3-part response BEFORE revealing. Then self-score 0/1/2/3 honestly.
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 3 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c2-3')">Mark Section 3 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2.4 — Strategy sheet -->
+  <div class="section" id="s2-4">
+    <div class="section-header" onclick="toggleSection('s2-4')">
+      <div class="section-num">04</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">Test day game plan</div>
+        <div class="section-title">Your Personal Test-Day Strategy</div>
+      </div>
+      <div class="section-time">8 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>Here are the five test-taking moves that will save you the most points. Study these. Copy them into your companion doc. Take them into test day.</p>
+
+      <div class="strategy-card">
+        <div class="strategy-num">1</div>
+        <div class="strategy-content">
+          <div class="strategy-title">Read the whole scenario first</div>
+          <div class="strategy-desc">Before you answer anything, read all the stimuli and look at every figure. Don't start answering until you understand what's being studied. This takes 2 minutes and saves you from misreading questions.</div>
+        </div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="strategy-num">2</div>
+        <div class="strategy-content">
+          <div class="strategy-title">Check the figure the question names</div>
+          <div class="strategy-desc">"Based on Figure 3..." means GO BACK to Figure 3. Don't answer from memory. The figures are there because the question is built on them.</div>
+        </div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="strategy-num">3</div>
+        <div class="strategy-content">
+          <div class="strategy-title">Expect Q6 to be a 3-part CR</div>
+          <div class="strategy-desc">The last question in every cluster is always a 3-bullet constructed response worth 3 points. Budget ~5 minutes for it. Answer every bullet. Use CER.</div>
+        </div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="strategy-num">4</div>
+        <div class="strategy-content">
+          <div class="strategy-title">Look for trends, not just numbers</div>
+          <div class="strategy-desc">Most test questions aren't asking "what's the value at X?" — they're asking "what's the overall trend?" and "what does it mean biologically?" Read graphs for patterns (increasing, decreasing, correlation, shift).</div>
+        </div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="strategy-num">5</div>
+        <div class="strategy-content">
+          <div class="strategy-title">Use your biology vocabulary</div>
+          <div class="strategy-desc">CR scorers are looking for words like <em>natural selection, photosynthesis, genotype, energy flow, matter cycling, cause and effect, adaptation</em>. If you paraphrase without using biology terms, you'll lose points.</div>
+        </div>
+      </div>
+
+      <div class="callout insight">
+        <div class="callout-label">📋 Your job in the companion doc</div>
+        Answer <strong>Section 9: My Strategy Sheet</strong>. Write the 5 strategies in your own words. Add at least ONE personal reminder specific to you (e.g., "Don't rush Q1" or "Double-check I used vocab in CR").
+      </div>
+
+      <div class="checkin">
+        <h3>Check-in: Section 4 complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c2-4')">Mark Section 4 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2.5 — Wrap / Questions -->
+  <div class="section" id="s2-5">
+    <div class="section-header" onclick="toggleSection('s2-5')">
+      <div class="section-num">05</div>
+      <div class="section-title-wrap">
+        <div class="section-kicker">End of crash course</div>
+        <div class="section-title">Final Reflection — Your Questions for Mr. Patel</div>
+      </div>
+      <div class="section-time">5 min</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p>You've done two full days of test prep. That's real work. Before you submit, I want your honest reflection — this tells me where to focus when I'm back in class.</p>
+
+      <p><strong>In the companion doc, Section 10, answer these:</strong></p>
+      <ul>
+        <li>What topic or skill am I most confident in after this crash course?</li>
+        <li>What am I still nervous about for the test?</li>
+        <li>What is one biology concept I want you to reteach?</li>
+        <li>What is one TEST-TAKING skill I want to practice more with you?</li>
+      </ul>
+
+      <div class="callout key">
+        <div class="callout-label">🎯 Don't skip this</div>
+        Your answers here are how I know what to prep for our next class. Real, specific questions (like "I still don't understand why Q3 on Redwoods is C, not D") are more useful than "I'm okay" or "Nothing." Be honest about what's hard.
+      </div>
+
+      <p><strong>When you're done:</strong></p>
+      <ol>
+        <li>Make sure all 10 sections of your companion doc are filled out</li>
+        <li>Download the doc as PDF</li>
+        <li>Submit via Toddle</li>
+        <li>Mark this final section complete below</li>
+      </ol>
+
+      <div class="checkin">
+        <h3>Final check-in: Crash course complete?</h3>
+        <button class="checkin-btn" onclick="markComplete(this, 'c2-5')">I'm done — submit on Toddle</button>
+      </div>
+
+      <div class="complete-banner" id="day2-complete">
+        <h3>You're ready.</h3>
+        <p>You've walked through two real DC CAPE item sets, learned the cluster pattern, mastered CER, and built a strategy sheet. Whatever shows up on test day — you've seen this kind of thing before. Go get it.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end day 2 -->
+
+</main>
+
+<footer>
+  DC CAPE Biology Crash Course · DCI MYP Biology · Grade 9 · Mr. Patel
+</footer>
+
+<script>
+  const TOTAL_SECTIONS = 11; // 6 day 1 + 5 day 2
+
+  function toggleSection(id) {
+    const sec = document.getElementById(id);
+    sec.classList.toggle('collapsed');
+  }
+
+  function switchDay(day) {
+    document.getElementById('day1').classList.toggle('active', day === 1);
+    document.getElementById('day2').classList.toggle('active', day === 2);
+    document.getElementById('tab1').classList.toggle('active', day === 1);
+    document.getElementById('tab2').classList.toggle('active', day === 2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function markComplete(btn, checkId) {
+    if (btn.classList.contains('done')) return;
+    btn.classList.add('done');
+    btn.textContent = 'Completed ✓';
+
+    const state = JSON.parse(localStorage.getItem('dccapeBio') || '{}');
+    state[checkId] = true;
+    localStorage.setItem('dccapeBio', JSON.stringify(state));
+
+    updateProgress();
+    checkDayComplete();
+  }
+
+  function updateProgress() {
+    const state = JSON.parse(localStorage.getItem('dccapeBio') || '{}');
+    const completed = Object.values(state).filter(Boolean).length;
+    const pct = Math.round((completed / TOTAL_SECTIONS) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = completed + ' of ' + TOTAL_SECTIONS;
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  function checkDayComplete() {
+    const state = JSON.parse(localStorage.getItem('dccapeBio') || '{}');
+    const day1Keys = ['c1-1','c1-2','c1-3','c1-4','c1-5','c1-6'];
+    const day2Keys = ['c2-1','c2-2','c2-3','c2-4','c2-5'];
+    const day1Done = day1Keys.every(k => state[k]);
+    const day2Done = day2Keys.every(k => state[k]);
+
+    document.getElementById('tab1').classList.toggle('complete', day1Done);
+    document.getElementById('tab2').classList.toggle('complete', day2Done);
+
+    if (day1Done) document.getElementById('day1-complete').classList.add('shown');
+    if (day2Done) document.getElementById('day2-complete').classList.add('shown');
+  }
+
+  function pickChoice(el, multi = false) {
+    const list = el.parentElement;
+    if (!multi) {
+      list.querySelectorAll('li').forEach(li => li.classList.remove('selected'));
+    }
+    el.classList.toggle('selected');
+  }
+
+  function revealAnswer(btn, revealId) {
+    const reveal = document.getElementById(revealId);
+    reveal.classList.add('shown');
+    btn.classList.add('revealed');
+    btn.textContent = 'Answer Revealed ✓';
+    btn.disabled = true;
+
+    // If there's a correct answer data attribute, highlight
+    const qb = btn.closest('.question-block');
+    const choices = qb.querySelector('.qb-choices');
+    if (choices) {
+      const correct = choices.getAttribute('data-answer');
+      if (correct && correct !== 'multi') {
+        choices.querySelectorAll('li').forEach(li => {
+          if (li.getAttribute('data-letter') === correct) {
+            li.classList.add('correct-reveal');
+          } else if (li.classList.contains('selected')) {
+            li.classList.add('wrong-reveal');
+          }
+        });
+      } else if (correct === 'multi') {
+        // multi-select: A, C, E are correct
+        choices.querySelectorAll('li').forEach(li => {
+          const letter = li.getAttribute('data-letter');
+          if (['A','C','E'].includes(letter)) {
+            li.classList.add('correct-reveal');
+          } else if (li.classList.contains('selected')) {
+            li.classList.add('wrong-reveal');
+          }
+        });
+      }
+    }
+  }
+
+  // Restore state
+  window.addEventListener('load', () => {
+    const state = JSON.parse(localStorage.getItem('dccapeBio') || '{}');
+    Object.entries(state).forEach(([checkId, done]) => {
+      if (!done) return;
+      // Find button that matches this checkId
+      document.querySelectorAll('.checkin-btn').forEach(btn => {
+        const onclickAttr = btn.getAttribute('onclick') || '';
+        if (onclickAttr.includes("'" + checkId + "'")) {
+          btn.classList.add('done');
+          btn.textContent = 'Completed ✓';
+        }
+      });
+    });
+    updateProgress();
+    checkDayComplete();
+
+    // Collapse all sections except the first of each day
+    document.querySelectorAll('.section').forEach((sec, i) => {
+      if (sec.id !== 's1-1' && sec.id !== 's2-1') {
+        sec.classList.add('collapsed');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
